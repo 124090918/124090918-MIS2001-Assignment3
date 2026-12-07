@@ -125,6 +125,10 @@ jobs:
         if: always()
         run: docker compose ps
 
+      - name: Show database logs on failure
+        if: failure()
+        run: docker compose logs db --no-color
+
       - name: Stop the verification stack
         if: always()
         run: docker compose down -v
