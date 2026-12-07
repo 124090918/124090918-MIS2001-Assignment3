@@ -23,10 +23,34 @@ The frontend calls the backend through relative `/api` URLs. The backend exposes
 | DELETE | `/api/tasks/<id>` | Delete a task |
 | GET | `/api/stats` | Task counts by status |
 
+## Run the whole stack with Docker Compose (recommended)
+
+Each component has its own image/container. nginx serves the frontend and proxies
+`/api` to the Flask container, so no CORS setup is needed.
+
+```bash
+cp .env.example .env          # optional: change the development passwords
+docker compose up --build -d
+docker compose ps             # wait until all three services are healthy
+```
+
+Open <http://localhost:8000>. The API is reachable at
+<http://localhost:8000/api/health>. Database files live in the ignored `db-data/`
+folder, and `db/init/01-init.sql` creates and seeds the schema on the first start.
+To change the host port, edit `FRONTEND_PORT` in `.env`.
+
+Useful commands:
+
+```bash
+docker compose logs -f backend
+docker compose down              # stop, keep the data
+docker compose down -v           # stop and remove volumes/data
+```
+
 ## Run locally without containers
 
 1. Start a MySQL 8 server on `127.0.0.1:3306` and create a `taskflow` database, or use
-   Docker Compose (see below).
+   Docker Compose (see above).
 2. Set the connection settings and start Flask, which also serves the frontend:
 
    ```bash
