@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — MIS2001 Assignment 3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">TF</span>
+        <div>
+          <h1>TaskFlow</h1>
+          <p>A small full-stack app for MIS2001 Assignment 3</p>
+        </div>
+      </div>
+      <div class="stack-badges">
+        <span>Frontend</span><span>REST API</span><span>MySQL</span><span>Docker</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2>Keep your assignment work moving.</h2>
+          <p>Add tasks, change their status and watch the dashboard update in real time.</p>
+        </div>
+        <span class="hero-kicker" id="sync-indicator">● Live</span>
+      </section>
+
+      <section class="stats" id="stats" aria-label="Task statistics">
+        <div class="stat-card"><span class="stat-label">Total tasks</span><strong id="stat-total">—</strong></div>
+        <div class="stat-card"><span class="stat-label">To do</span><strong id="stat-todo">—</strong></div>
+        <div class="stat-card"><span class="stat-label">In progress</span><strong id="stat-progress">—</strong></div>
+        <div class="stat-card"><span class="stat-label">Done</span><strong id="stat-done">—</strong></div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel composer">
+          <div class="panel-head">
+            <h3>New task</h3>
+            <p>Everything you add is saved in the database.</p>
+          </div>
+          <form id="task-form">
+            <label for="title">Title <span class="required">*</span></label>
+            <input id="title" name="title" maxlength="200" placeholder="e.g. Push container images" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" maxlength="2000" placeholder="A few words about the task"></textarea>
+
+            <div class="field-row">
+              <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                  <option value="todo">To do</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </div>
+              <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn primary">Add task</button>
+          </form>
+        </section>
+
+        <section class="panel task-panel">
+          <div class="panel-head task-head">
+            <div>
+              <h3>Tasks</h3>
+              <p id="task-count">Loading…</p>
+            </div>
+            <div class="filters" id="filters">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="todo">To do</button>
+              <button class="chip" data-filter="in_progress">In progress</button>
+              <button class="chip" data-filter="done">Done</button>
+            </div>
+          </div>
+          <div class="task-list" id="task-list">
+            <p class="empty">Loading tasks…</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>TaskFlow · Flask + MySQL + static frontend</span>
+      <span>Deploy with <code>docker compose up --build</code></span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="edit-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <h3 id="edit-title">Edit task</h3>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id">
+        <label for="edit-name">Title</label>
+        <input id="edit-name" maxlength="200" required>
+
+        <label for="edit-description">Description</label>
+        <textarea id="edit-description" rows="3" maxlength="2000"></textarea>
+
+        <div class="field-row">
+          <div>
+            <label for="edit-status">Status</label>
+            <select id="edit-status">
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-priority">Priority</label>
+            <select id="edit-priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" id="cancel-edit">Cancel</button>
+          <button type="submit" class="btn primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
