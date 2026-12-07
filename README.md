@@ -35,8 +35,8 @@ docker compose ps             # wait until all three services are healthy
 ```
 
 Open <http://localhost:8000>. The API is reachable at
-<http://localhost:8000/api/health>. Database files live in the ignored `db-data/`
-folder, and `db/init/01-init.sql` creates and seeds the schema on the first start.
+<http://localhost:8000/api/health>. Database files live in the Docker named volume
+`db-data`, and `db/init/01-init.sql` creates and seeds the schema on the first start.
 To change the host port, edit `FRONTEND_PORT` in `.env`.
 
 Useful commands:

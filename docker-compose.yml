@@ -11,7 +11,7 @@ services:
       MYSQL_USER: ${DB_USER:-taskflow}
       MYSQL_PASSWORD: ${DB_PASSWORD:-taskflowpass}
     volumes:
-      - ./db-data:/var/lib/mysql
+      - db-data:/var/lib/mysql
       - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
@@ -64,3 +64,6 @@ services:
 networks:
   taskflow-net:
     driver: bridge
+
+volumes:
+  db-data:
