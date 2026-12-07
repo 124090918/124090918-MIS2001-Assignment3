@@ -5,7 +5,7 @@ USE taskflow;
 CREATE TABLE IF NOT EXISTS tasks (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     title       VARCHAR(200) NOT NULL,
-    description TEXT NOT NULL DEFAULT '',
+    description VARCHAR(2000) NOT NULL DEFAULT '',
     status      VARCHAR(20) NOT NULL DEFAULT 'todo'
                 CHECK (status IN ('todo', 'in_progress', 'done')),
     priority    VARCHAR(10) NOT NULL DEFAULT 'medium'
