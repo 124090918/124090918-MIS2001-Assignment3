@@ -100,3 +100,10 @@ enable **Settings → Actions → General → Workflow permissions → Read and 
    for a successful run.
 4. Add `baozhuolan@cuhk.edu.cn` and `xiasijie@cuhk.edu.cn` as collaborators under
    **Settings → Collaborators and teams**.
+
+## Final verification
+
+The final merge into `main` passes the complete workflow: integration tests, image
+build and publication to GHCR, and the "Deploy and verify" smoke test that starts
+all three containers and checks `/api/health` plus the frontend page. Both the
+course instructor and the TA have been added as repository collaborators.
